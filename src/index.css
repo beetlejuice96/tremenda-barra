@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --brand-yellow: #fcd703;
+  --brand-blue: #2b62fd;
+  --brand-red: #f2503b;
+  --brand-ink: #0c0300;
+  --brand-pink: #fbcec9;
+  --brand-grey: #cecfd1;
+
+  --paper: #e9eaee;
+  --surface: #ffffff;
+  --surface-2: #f4f5f8;
+  --line: #d3d6de;
+  --ink: #14171c;
+  --ink-muted: #5a616d;
+
+  --ok: #0b7a4b;
+  --ok-soft: #dff3e8;
+  --bad: #b3291f;
+  --bad-soft: #fadedb;
+  --warn: #9a5b00;
+  --warn-soft: #fbeed4;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+[role="button"],
+select {
+  touch-action: manipulation;
+}
