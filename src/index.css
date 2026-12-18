@@ -29,16 +29,34 @@
 }
 
 html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
 body {
-  min-height: 100%;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
 }
 
+@media (min-width: 481px) {
+  body {
+    background: #d5d7de;
+  }
+}
+
 button,
 [role="button"],
 select {
   touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  -webkit-user-select: none;
+  user-select: none;
 }

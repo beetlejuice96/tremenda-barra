@@ -24,7 +24,7 @@ export function SummaryView({
 
   if (!editionName) {
     return (
-      <main className="mx-auto w-full max-w-md flex-1 p-4">
+      <main className="min-h-0 flex-1 overflow-y-auto p-4">
         <p className="py-10 text-center text-sm text-[var(--ink-muted)]">
           Elegí una edición
         </p>
@@ -34,16 +34,16 @@ export function SummaryView({
 
   if (isLoading && sales.length === 0) {
     return (
-      <main className="mx-auto w-full max-w-md flex-1 p-4">
+      <main className="min-h-0 flex-1 overflow-y-auto p-4">
         <p className="py-10 text-center text-sm text-[var(--ink-muted)]">Cargando…</p>
       </main>
     )
   }
 
   return (
-    <main className="mx-auto w-full max-w-md flex-1 space-y-3 p-3 pb-10">
+    <main className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-y-contain space-y-3 p-3 pb-6">
       <section className="rounded-2xl bg-[var(--brand-ink)] p-4 text-white shadow-sm">
-        <div className="text-xs font-medium text-white/70">
+        <div className="truncate text-xs font-medium text-white/70">
           {editionName}
           {dayLabel ? ` · ${dayLabel}` : ''}
         </div>
@@ -59,7 +59,7 @@ export function SummaryView({
           </span>
         </div>
 
-        <div className="mt-3 flex gap-4 border-t border-white/15 pt-3 text-xs">
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 border-t border-white/15 pt-3 text-xs">
           <span className="text-white/85">
             Público{' '}
             <strong className="font-mono tabular-nums">
@@ -102,7 +102,7 @@ export function SummaryView({
             {summary.byCategory.map((c) => (
               <div
                 key={c.category}
-                className="flex items-baseline justify-between gap-2 text-sm"
+                className="flex min-w-0 items-baseline justify-between gap-2 text-sm"
               >
                 <span className="min-w-0 flex-1 truncate font-medium text-[var(--ink)]">
                   {c.category}
@@ -128,7 +128,7 @@ export function SummaryView({
             {summary.byProduct.map((p) => (
               <div
                 key={p.productId}
-                className="flex items-baseline justify-between gap-2 text-sm"
+                className="flex min-w-0 items-baseline justify-between gap-2 text-sm"
               >
                 <span className="min-w-0 flex-1 truncate text-[var(--ink)]">{p.name}</span>
                 <span className="shrink-0 font-mono font-semibold tabular-nums text-[var(--ink)]">
@@ -156,7 +156,7 @@ export function SummaryView({
               return (
                 <div key={t.ticketId} className="py-2 first:pt-0 last:pb-0">
                   <div
-                    className={`flex items-center justify-between gap-2 text-sm ${
+                    className={`flex min-w-0 items-center justify-between gap-2 text-sm ${
                       isVoided ? 'text-[var(--ink-muted)] line-through' : 'text-[var(--ink)]'
                     }`}
                   >
@@ -197,7 +197,7 @@ export function SummaryView({
                       <button
                         type="button"
                         onClick={() => setConfirmingTicketId(t.ticketId)}
-                        className="shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[var(--bad)] active:bg-[var(--bad-soft)]"
+                        className="min-h-11 shrink-0 rounded-lg px-3 text-sm font-semibold text-[var(--bad)] active:bg-[var(--bad-soft)]"
                       >
                         Anular
                       </button>
@@ -205,14 +205,14 @@ export function SummaryView({
                   </div>
 
                   {!isVoided && isConfirming && (
-                    <div className="mt-2 flex items-center justify-end gap-2 rounded-lg bg-[var(--bad-soft)] px-3 py-1.5 text-xs">
-                      <span className="mr-auto font-semibold text-[var(--bad)]">
+                    <div className="mt-2 flex flex-wrap items-center justify-end gap-2 rounded-lg bg-[var(--bad-soft)] p-2 text-xs">
+                      <span className="mr-auto px-1 font-semibold text-[var(--bad)]">
                         ¿Anular esta venta?
                       </span>
                       <button
                         type="button"
                         onClick={() => setConfirmingTicketId(null)}
-                        className="rounded-md bg-[var(--surface)] px-2.5 py-1 font-semibold text-[var(--ink)]"
+                        className="min-h-11 rounded-lg bg-[var(--surface)] px-4 text-sm font-semibold text-[var(--ink)]"
                       >
                         No
                       </button>
@@ -222,7 +222,7 @@ export function SummaryView({
                           setConfirmingTicketId(null)
                           onVoidTicket(t.ticketId)
                         }}
-                        className="rounded-md bg-[var(--bad)] px-2.5 py-1 font-semibold text-white"
+                        className="min-h-11 rounded-lg bg-[var(--bad)] px-4 text-sm font-semibold text-white"
                       >
                         Sí, anular
                       </button>

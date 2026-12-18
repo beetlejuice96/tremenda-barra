@@ -121,4 +121,29 @@ describe('SellView', () => {
     expect(screen.getByText('Sólo a precio público')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Cobrar 1/ })).toHaveTextContent('$5.000')
   })
+
+  it('permite sumar y restar con los botones táctiles del stepper cuando qty > 0', async () => {
+    const user = userEvent.setup()
+
+    render(
+      <SellView
+        products={PRODUCTS}
+        isLoadingProducts={false}
+        hasActiveDay={true}
+        onCheckout={vi.fn()}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Sumar Tremenda Pomelo' }))
+    expect(screen.getByRole('button', { name: /Cobrar 1/ })).toHaveTextContent('$5.000')
+
+    await user.click(screen.getByRole('button', { name: 'Sumar Tremenda Pomelo' }))
+    expect(screen.getByRole('button', { name: /Cobrar 2/ })).toHaveTextContent('$10.000')
+
+    await user.click(screen.getByRole('button', { name: 'Quitar Tremenda Pomelo' }))
+    expect(screen.getByRole('button', { name: /Cobrar 1/ })).toHaveTextContent('$5.000')
+
+    await user.click(screen.getByRole('button', { name: 'Quitar Tremenda Pomelo' }))
+    expect(screen.queryByRole('button', { name: /Cobrar/ })).not.toBeInTheDocument()
+  })
 })

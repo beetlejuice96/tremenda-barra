@@ -30,7 +30,7 @@ export function LoginScreen({ onSignIn }: LoginScreenProps) {
   }
 
   return (
-    <main className="flex min-h-dvh flex-col bg-[var(--paper)] px-5 py-8">
+    <main className="mx-auto flex h-dvh w-full max-w-[480px] flex-col overflow-y-auto overscroll-y-contain bg-[var(--paper)] px-4 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:shadow-2xl">
       <div className="m-auto w-full max-w-sm rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6 shadow-sm">
         <div className="mb-6 text-center">
           <p className="text-xs font-semibold uppercase tracking-widest text-[var(--ink-muted)]">
@@ -50,6 +50,7 @@ export function LoginScreen({ onSignIn }: LoginScreenProps) {
               id="email"
               name="email"
               type="email"
+              inputMode="email"
               autoComplete="username"
               required
               value={email}
